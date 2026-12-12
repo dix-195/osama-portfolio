@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.output/
+.sites-runtime/
+.env*
+!.env.example
+.vite/
+.DS_Store
+*.tsbuildinfo
+coverage/
+.prerender/
+
+.vercel/
+*.log
