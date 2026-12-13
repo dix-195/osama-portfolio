@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 import { categories, certificates } from './content/certificates'
 import { projects, type Lang } from './content/profile'
+import { asset } from './paths'
 
 const cycle = (x: number, n: number) => ((x % n) + n) % n
 const number = (value: number) => String(value).padStart(2, '0')
@@ -233,7 +234,7 @@ export function Certificates({ lang }: { lang: Lang }) {
     </p>
   )
   const download = (
-    <a className="text-link" download href={'/certificates/' + id + '.pdf'}>
+    <a className="text-link" download href={asset('certificates/' + id + '.pdf')}>
       <Download size={17} />
       {ar ? 'تحميل الشهادة' : 'Download PDF'}
     </a>
@@ -296,7 +297,7 @@ export function Certificates({ lang }: { lang: Lang }) {
             >
               <span className="paper tilt" data-tilt={pos === 0 ? '' : undefined}>
                 <img
-                  src={'/certificates/' + id + '-sm.webp'}
+                  src={asset('certificates/' + id + '-sm.webp')}
                   alt={title[lang]}
                   draggable={false}
                   loading="lazy"
@@ -329,7 +330,7 @@ export function Certificates({ lang }: { lang: Lang }) {
         <Viewer
           ar={ar}
           title={title[lang]}
-          source={'/certificates/' + id + '.webp'}
+          source={asset('certificates/' + id + '.webp')}
           close={() => show(false)}
           pager={pager}
         >
@@ -349,7 +350,7 @@ function Work({ project, lang, index }: { project: (typeof projects)[number]; la
   const ar = lang === 'ar'
   const { shots, title, tag, description, detail, url, tech, requiresLogin, repo } = project
   const pager = controls(ar, n, shots.length, set)
-  const img = '/projects/' + shots[n].file + '.webp'
+  const img = asset('projects/' + shots[n].file + '.webp')
   const link = (
     <a className="text-link" href={url} target="_blank" rel="noopener noreferrer">
       <ExternalLink size={18} />

@@ -9,7 +9,9 @@
   "scripts": {
     "dev": "vite",
     "check": "tsc -b && node scripts/check.mjs",
-    "build": "npm run check && vite build && node scripts/prerender.mjs",
+    "build": "npm run check && node scripts/prerender.mjs",
+    "build:pages": "npm run check && node scripts/prerender.mjs --pages",
+    "preview:pages": "vite preview --base /osama-portfolio/",
     "preview": "vite preview"
   },
   "dependencies": {

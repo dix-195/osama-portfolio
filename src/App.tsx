@@ -5,6 +5,7 @@ import { Certificates, Projects } from './Showcase'
 import { Skills, Closing, Contact } from './Closing'
 import { profile, type Lang } from './content/profile'
 import { useMotion } from './Motion'
+import { currentLanguage, languagePath } from './paths'
 
 export default function App({ initial }: { initial: Lang }) {
   const [lang, setLang] = useState(initial),
@@ -17,11 +18,11 @@ export default function App({ initial }: { initial: Lang }) {
     const q = matchMedia('(prefers-reduced-motion: reduce)')
     const fn = () => reduce(q.matches)
     fn()
-    const sync = () => setLang(location.pathname.split('/')[1] === 'en' ? 'en' : 'ar')
+    const sync = () => setLang(currentLanguage())
     function preferred() {
       try {
-        if (location.pathname === '/' && localStorage.getItem('osama-lang') === 'en' && !location.hash) {
-          history.replaceState(null, '', '/en/' + location.search)
+        if (location.pathname === languagePath('ar') && localStorage.getItem('osama-lang') === 'en' && !location.hash) {
+          history.replaceState(null, '', languagePath('en') + location.search)
           setLang('en')
         }
       } catch {
@@ -60,7 +61,7 @@ export default function App({ initial }: { initial: Lang }) {
     document.documentElement.dir = ar ? 'rtl' : 'ltr'
     document.title = profile.name[lang] + (ar ? ' | المحاسبة والبرمجة' : ' | Accounting & Programming')
     document.querySelector('meta[name=description]')?.setAttribute('content', profile.intro[lang])
-    document.querySelector('link[rel=canonical]')?.setAttribute('href', location.origin + (ar ? '/' : '/en/'))
+    document.querySelector('link[rel=canonical]')?.setAttribute('href', location.origin + languagePath(lang))
     const saved = reading.current
     if (saved) {
       reading.current = null
@@ -82,7 +83,7 @@ export default function App({ initial }: { initial: Lang }) {
     } catch {
       /* Private browsing */
     }
-    history.replaceState(null, '', (next === 'en' ? '/en/' : '/') + location.search + location.hash)
+    history.replaceState(null, '', languagePath(next) + location.search + location.hash)
     setLang(next)
   }
   useMotion(lang, reduced)

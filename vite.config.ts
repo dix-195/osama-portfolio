@@ -2,6 +2,8 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 export default defineConfig({
+  root: 'src',
+  publicDir: '../public',
   plugins: [react()],
   resolve: {
     alias: {
@@ -9,6 +11,8 @@ export default defineConfig({
     },
   },
   build: {
+    outDir: '../dist',
+    emptyOutDir: true,
     target: 'es2022',
     rollupOptions: {
       output: {

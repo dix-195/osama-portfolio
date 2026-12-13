@@ -1,7 +1,8 @@
 import { hydrateRoot, createRoot } from 'react-dom/client'
 import App from './App'
+import { currentLanguage } from './paths'
 import './site.css'
 const el = document.querySelector<HTMLElement>('#root')!
-const initial = location.pathname.split('/')[1] === 'en' ? 'en' : 'ar'
+const initial = currentLanguage()
 if (el.childElementCount) hydrateRoot(el, <App initial={initial} />)
 else createRoot(el).render(<App initial={initial} />)

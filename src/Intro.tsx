@@ -1,6 +1,7 @@
 import { useEffect, useState, lazy, Suspense, useRef } from 'react'
 import { Menu, X, Compass, Download, Globe, Mail, MapPin, Phone, Instagram } from 'lucide-react'
 import { bi, profile as p, projects, type Lang } from './content/profile'
+import { asset } from './paths'
 const Ledger = lazy(() => import('./scene/LedgerView'))
 const nav = [
   ['home', bi('الرئيسية', 'Home')],
@@ -222,7 +223,7 @@ export function Background() {
 }
 export function CV({ ar }: { ar: boolean }) {
   return (
-    <a className="pill secondary" href={p.cv} download data-mag>
+    <a className="pill secondary" href={asset(p.cv)} download data-mag>
       <Download size={19} />
       {ar ? 'تحميل السيرة الذاتية' : 'Download CV'}
     </a>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dix-195.github.io/osama-portfolio/sitemap.xml
